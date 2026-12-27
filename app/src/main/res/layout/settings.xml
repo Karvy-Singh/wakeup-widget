@@ -1,0 +1,48 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:id="@+id/settings_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="32dp"
+            android:text="@string/settings"
+            android:textColor="@color/ink"
+            android:textSize="28sp" />
+        <TextView
+            style="@style/FieldLabel"
+            android:labelFor="@id/mac"
+            android:text="@string/mac_address" />
+        <EditText
+            android:id="@+id/mac"
+            style="@style/Field"
+            android:hint="@string/mac_hint"
+            android:inputType="textNoSuggestions"
+            android:maxLength="17" />
+        <TextView
+            style="@style/FieldLabel"
+            android:labelFor="@id/broadcast"
+            android:text="@string/broadcast_address" />
+        <EditText
+            android:id="@+id/broadcast"
+            style="@style/Field"
+            android:hint="@string/broadcast_hint"
+            android:digits="0123456789."
+            android:inputType="textNoSuggestions"
+            android:maxLength="15" />
+        <Button
+            android:id="@+id/save"
+            style="@style/WidgetButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/save" />
+    </LinearLayout>
+</ScrollView>
