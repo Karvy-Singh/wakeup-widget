@@ -4,10 +4,7 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
-import android.view.View
-import android.view.WindowInsets
 import android.widget.Button
 import android.widget.EditText
 
@@ -18,7 +15,6 @@ class SettingsActivity : Activity() {
         super.onCreate(savedInstanceState)
         setResult(RESULT_CANCELED)
         setContentView(R.layout.settings)
-        applyInsets()
 
         val mac = findViewById<EditText>(R.id.mac)
         val broadcast = findViewById<EditText>(R.id.broadcast)
@@ -62,27 +58,5 @@ class SettingsActivity : Activity() {
 
         setResult(RESULT_OK, result)
         finish()
-    }
-
-    private fun applyInsets() {
-        if (Build.VERSION.SDK_INT < 35) {
-            return
-        }
-
-        val root = findViewById<View>(R.id.settings_root)
-        val padding = (24 * resources.displayMetrics.density).toInt()
-
-        root.setOnApplyWindowInsetsListener { view, insets ->
-            val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.ime())
-
-            view.setPadding(
-                padding + bars.left,
-                padding + bars.top,
-                padding + bars.right,
-                padding + bars.bottom
-            )
-
-            insets
-        }
     }
 }

@@ -13,7 +13,8 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Setup
 
-- Add **Wakeup** from your launcher's widget picker; edit settings with the gear.
+- No app-drawer icon. After installing, long-press your home screen → **Widgets**
+  → **Wakeup**. The gear opens a compact settings dialog.
 - Enter the laptop interface's MAC and subnet broadcast, e.g. `192.168.1.255`.
   Blank broadcast defaults to `255.255.255.255`. Both devices must share an IPv4 LAN.
 - **Wake:** enable Wake-on-LAN in firmware and the network adapter.
