@@ -8,11 +8,14 @@ import android.content.Context
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.widget.RemoteViews
 import android.widget.Toast
 import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.InetAddress
+import java.net.InetSocketAddress
+import java.net.NetworkInterface
 import kotlin.concurrent.thread
 
 class LaptopWidget : AppWidgetProvider() {
@@ -53,6 +56,7 @@ class LaptopWidget : AppWidgetProvider() {
             return
         }
 
+        Log.i(TAG, "Widget action received: $action")
         val pending = goAsync()
 
         thread {
@@ -66,6 +70,7 @@ class LaptopWidget : AppWidgetProvider() {
                 sendPacket(packet, broadcast, if (wake) 9 else 40009)
                 notify(context, if (wake) "Wake packet sent" else "Sleep request sent")
             } catch (error: Exception) {
+                Log.e(TAG, "Could not send $action", error)
                 notify(context, error.message ?: "Could not send packet")
             } finally {
                 pending.finish()
@@ -74,17 +79,32 @@ class LaptopWidget : AppWidgetProvider() {
     }
 
     private fun sendPacket(data: ByteArray, broadcast: String, port: Int) {
+        val destination = InetAddress.getByName(broadcast)
+        val localAddress = NetworkInterface.getNetworkInterfaces()
+            .asSequence()
+            .filter { it.isUp && !it.isLoopback }
+            .flatMap { it.interfaceAddresses.asSequence() }
+            .firstOrNull { it.broadcast == destination }
+            ?.address
+
         val packet = DatagramPacket(
             data,
             data.size,
-            InetAddress.getByName(broadcast),
+            destination,
             port
         )
 
-        DatagramSocket().use { socket ->
+        Log.i(
+            TAG,
+            "Sending UDP to $broadcast:$port, binding to ${localAddress?.hostAddress ?: "default interface"}"
+        )
+
+        DatagramSocket(InetSocketAddress(localAddress, 0)).use { socket ->
             socket.broadcast = true
             socket.send(packet)
         }
+
+        Log.i(TAG, "Sent ${data.size} bytes to $broadcast:$port")
     }
 
     private fun notify(context: Context, message: String) {
@@ -94,6 +114,7 @@ class LaptopWidget : AppWidgetProvider() {
     }
 
     companion object {
+        private const val TAG = "Wakeup"
         private const val WAKE = "dev.wakeup.WAKE"
         private const val SLEEP = "dev.wakeup.SLEEP"
         private const val FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
