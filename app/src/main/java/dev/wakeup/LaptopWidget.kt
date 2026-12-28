@@ -62,6 +62,16 @@ class LaptopWidget : AppWidgetProvider() {
         thread {
             try {
                 val prefs = context.prefs()
+                val bluetooth = prefs.getString(BLUETOOTH_ADDRESS, "").orEmpty()
+
+                if (action == WAKE && bluetooth.isNotEmpty()) {
+                    Log.i(TAG, "Connecting to $bluetooth over Classic Bluetooth (BR/EDR)")
+                    requestBluetoothWake(context, bluetooth)
+                    Log.i(TAG, "Classic Bluetooth connected")
+                    notify(context, "Classic Bluetooth connected")
+                    return@thread
+                }
+
                 val mac = prefs.getString("mac", "").orEmpty()
                 val broadcast = prefs.getString("broadcast", "255.255.255.255").orEmpty()
                 val wake = action == WAKE

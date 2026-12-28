@@ -16,9 +16,13 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`.
 - No app-drawer icon. After installing, long-press your home screen → **Widgets**
   → **Wakeup**. The gear opens a compact settings dialog.
 - Enter the laptop interface's MAC and subnet broadcast, e.g. `192.168.1.255`.
-  Blank broadcast defaults to `255.255.255.255`. Both devices must share an IPv4 LAN.
-- **Wake:** enable Wake-on-LAN in firmware and the network adapter.
+  Blank broadcast defaults to `255.255.255.255`. UDP requires a shared IPv4 LAN.
+- **Wi-Fi Wake:** enable Wake-on-LAN in firmware and the network adapter.
   Sends a standard 102-byte magic packet over UDP **9**.
+- **Bluetooth Wake (experimental):** pair the phone and laptop, enter the laptop's
+  controller address from `bluetoothctl show`, and allow Nearby devices on Android
+  12+. Wakeup then attempts a Classic Bluetooth connection; the controller must support
+  wake from suspend. Clear the Bluetooth field to use Wi-Fi Wake again.
 - **Sleep:** keep this helper running on Linux with the same MAC:
 
   ```sh

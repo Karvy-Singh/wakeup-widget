@@ -6,8 +6,10 @@
     <string name="sleep">Sleep</string>
     <string name="mac_address">MAC address</string>
     <string name="broadcast_address">Broadcast address</string>
+    <string name="bluetooth_address">Bluetooth address for Wakeup</string>
+    <string name="bluetooth_hint">Leave blank to wake over Wi-Fi</string>
     <string name="mac_hint" translatable="false">AA:BB:CC:DD:EE:FF</string>
     <string name="broadcast_hint" translatable="false">255.255.255.255</string>
     <string name="save">Save</string>
-    <string name="widget_description">Wake or sleep your laptop on your local network.</string>
+    <string name="widget_description">Wake or sleep your laptop over your local network, with optional Bluetooth Wake.</string>
 </resources>
